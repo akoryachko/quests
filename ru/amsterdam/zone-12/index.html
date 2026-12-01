@@ -57,6 +57,13 @@ li { margin: .15em 0; }
 /* rules */
 .legend { display: flex; flex-wrap: wrap; gap: 1mm 3mm; font-size: .85em; margin: 2mm 0; padding: 2mm; border: .3mm solid #bbb; border-radius: 3mm; }
 .leg { white-space: nowrap; }
+/* inventory */
+.inventory h3 { margin: 3mm 0 1mm; }
+.kit { list-style: none; padding: 0; margin: 0; }
+.kit li { display: flex; gap: 2.5mm; align-items: baseline; margin: 1.4mm 0; }
+.ii { display: inline-block; width: 7mm; text-align: center; font-size: 1.35em; flex: none; }
+.legend.types { font-size: 1em; gap: 2mm 5mm; }
+.legend.types .ii { width: auto; font-size: 1.2em; }
 /* map */
 .map { position: relative; overflow: hidden; border: .3mm solid #999; border-radius: 3mm; margin: 0 auto; background: #f4f4f4; flex: none; }
 .map img { position: absolute; }
@@ -105,6 +112,9 @@ ul.hunt li { display: flex; justify-content: space-between; align-items: center;
 .zh { flex: 1; } .zh h2 { margin: 0; }
 .kicker { font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: #555; }
 .stamp { font-size: .55em; font-weight: bold; text-align: center; }
+/* a bigger circle reaches into the card's top padding, so the header keeps the height of the 18 mm one with its caption */
+.sticker.inside { flex-direction: column; gap: .6mm; margin: -3.6mm auto -1mm; }
+.sticker.inside b { color: #333; }
 .sticker { width: 18mm; height: 18mm; border: .5mm dashed #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #aaa; font-weight: normal; margin: 0 auto 1mm; }
 .story { font-style: italic; margin: 0 0 2mm; }
 .challenges { list-style: none; padding: 0; margin: 0; }
@@ -219,7 +229,7 @@ dialog .card { margin: 0 8px 8px; }
         <header class="zone-head">
           <span class="zemoji-big">🌳</span>
           <div class="zh"><div class="kicker">Зона 12</div><h2>Амстердамский лес</h2></div>
-          <div class="stamp"><div class="sticker">наклейка</div>ЗАХВАЧЕНО</div>
+          <div class="stamp"><div class="sticker inside" style="width:25mm;height:25mm"><span>наклейка</span><b>ЗАХВАЧЕНО</b></div></div>
         </header>
         <p class="story">Этот огромный лес посадили люди! Стройка началась в 1934 году. В лесу 116 мостов, а живут тут козы, коровы и пони.</p>
         <ul class="challenges"><li class="ch">
@@ -249,12 +259,14 @@ dialog .card { margin: 0 8px 8px; }
         </div></section><section class="card mapcard" style="--c:#333;--t:#e7e7e7"><div class="fit"><h2>🗺️ Карта Амстердама</h2><p class="getthere">🚌 Автобус 170 или 172 от Centraal до остановки Amsterdamse Bos (Van Nijenrodeweg / Amstelveenseweg), оттуда пешком к Bosbaan, ~5 мин. Весной — исторический трамвай.</p><div class="mapwrap"><img class="map-img" src="../../../maps/amsterdam/quest-map-12.png" alt="Амстердамский лес" loading="lazy"><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.34934,4.85672" title="12.1" aria-label="12.1" style="left:74.82%;top:15.62%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.32616,4.8364" title="12.2" aria-label="12.2" style="left:44.87%;top:59.32%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.31287,4.82469" title="12.3" aria-label="12.3" style="left:27.60%;top:84.38%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.32017,4.82715" title="12.4" aria-label="12.4" style="left:32.96%;top:71.48%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.32031,4.82497" title="12.5" aria-label="12.5" style="left:26.51%;top:70.52%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.3213,4.8268" title="👑" aria-label="👑" style="left:30.47%;top:67.47%"></a></div><ul class="legend-stops"><li><b>12.1</b> <a href="https://www.google.com/maps/search/?api=1&query=52.34934,4.85672">Haarlemmermeerstation</a></li><li><b>12.2</b> <a href="https://www.google.com/maps/search/?api=1&query=52.32616,4.8364">Bosbaan</a></li><li><b>12.3</b> <a href="https://www.google.com/maps/search/?api=1&query=52.31287,4.82469">Geitenboerderij Ridammerhoeve</a></li><li><b>12.4</b> <a href="https://www.google.com/maps/search/?api=1&query=52.32017,4.82715">Grote Speelweide</a></li><li><b>12.5</b> <a href="https://www.google.com/maps/search/?api=1&query=52.32031,4.82497">Мостики вокруг Grote Speelweide</a></li><li><b>👑</b> <a href="https://www.google.com/maps/search/?api=1&query=52.3213,4.8268">Speeleilanden</a></li></ul></div></section><nav class="pager"><a href="../../../ru/amsterdam/zone-11/">← 11. Мельницы Запада</a><span></span></nav></main><dialog id="rules"><div class="dhead"><button aria-label="close">✕</button></div><section class="card rules" style="--c:#333;--t:#e7e7e7"><div class="fit">
         <h2>📜 Как играть</h2>
         <ol class="steps"><li>Мы одна команда против Амстердама. 12 зон в любом порядке, 1–2 за вылазку.</li><li>Задание выполнено — наклей звёздочку ⭐ рядом с ним и закрась кружки 🪙. Ведёшь всех по карте ко всем точкам без подсказок — ещё 🧭 +2.</li><li>Добрались до 🏁 — зона ЗАХВАЧЕНА! Наклейка на карточку и на номер на большой карте.</li><li>👑 Босс — большое задание, с первого раза может не выйти — пробуй ещё! ⚔️ Дуэль — я против родителей: за игру монеты мои в любом случае, последняя (+1) — только за победу. ⏱ На время. 📏 Мерки — на карточке охоты.</li><li>Монеты копятся за все вылазки. Тратить можно когда хочешь — звание считается по всем заработанным!</li></ol>
-        <div class="legend"><span class="leg">🔍 Найди и посчитай</span><span class="leg">🧭 Тропа</span><span class="leg">🍽️ Попробуй</span><span class="leg">📸 Фото-задание</span><span class="leg">🧱 Построй</span><span class="leg">🎒 Собери</span><span class="leg">🚋 Поездка</span><span class="leg">🗣️ Скажи по-местному</span><span class="leg">🏃 Движение</span><span class="leg">⚔️ Дуэль</span><span class="leg">❓ Угадай</span><span class="leg">📏 Измерь и посчитай</span></div>
         <h3>🛒 Что купить за монеты</h3><ul class="perks"><li><span class="coins">🪙×5</span> Подсказка к загадке</li><li><span class="coins">🪙×12</span> Я выбираю перекус</li><li><span class="coins">🪙×20</span> Родитель выполняет проклятие по моему выбору</li><li><span class="coins">🪙×35</span> Мороженое или сладость</li><li><span class="coins">🪙×60</span> Маленький сувенир</li><li><span class="coins">🪙×120</span> Большой сюрприз от родителей</li></ul>
         <h3>🎖️ Звание</h3><p class="small">Звание считается по ВСЕМ заработанным монетам — покупки его не отнимают:</p><ul class="ranks"><li><b>Юнга</b> — меньше 30 монет</li><li><b>Матрос</b> — 🪙 30+</li><li><b>Боцман</b> — 🪙 65+</li><li><b>Штурман</b> — 🪙 105+</li><li><b>Капитан</b> — 🪙 150+</li><li><b>Адмирал</b> — 🪙 195+ и все 12 зон захвачены</li></ul>
         <h3>🌀 Проклятия города</h3><p class="small">Проклятие падает, когда: входим в новую зону и на кубике выпало 1 — или пропускаем задание. Бросаем кубик ещё раз: номер = проклятие. Действует на всю команду, пока не выполним следующее задание.</p>
         <ol class="curses"><li>Говорим только как пираты: «Арр!» в конце каждой фразы</li><li>Идём, как чайки, — руки-крылья, до следующего моста</li><li>Видишь лодку — кричи «Полный вперёд!»</li><li>Одна рука за спиной</li><li>Следующее задание — на одной ноге (где можно)</li><li>Звеним, как трамвай: «Дзынь-дзынь!» на каждом повороте</li></ol>
-        </div></section></dialog><script>
+        </div></section><section class="card inventory" style="--c:#333;--t:#e7e7e7"><div class="fit"><h2>🧰 Снаряжение</h2>
+        <h3>В наборе</h3><ul class="kit"><li><span class="ii">🖊️</span><span><b>Золотая ручка</b> — раскрашивай заработанные монеты</span></li><li><span class="ii">✏️</span><span><b>Карандаш</b> — записывай результаты и догадки в дуэлях</span></li><li><span class="ii">⭐</span><span><b>Наклейки-звёздочки</b> — отмечай выполненные задания</span></li><li><span class="ii">🏅</span><span><b>Наклейки зон</b> — отмечай захваченные зоны и весь город</span></li><li><span class="ii">📎</span><span><b>Двусторонняя клейкая бумага</b> — приклеивай билеты, пропуска, фото и другие трофеи на страницу «Моя коллекция»</span></li><li><span class="ii">🎲</span><span><b>Кубик</b> — решает, какое проклятие пало</span></li></ul>
+        <h3>Возьми своё</h3><ul class="kit"><li><span class="ii">📷</span><span><b>Фотоаппарат</b> — подойдёт любой детский фотоаппарат или телефон родителя</span></li><li><span class="ii">🧣</span><span><b>Повязка на глаза</b> — подойдёт любой шарф</span></li></ul>
+        <h3>Типы заданий</h3><div class="legend types"><span class="leg"><span class="ii">🔍</span> Найди и посчитай</span><span class="leg"><span class="ii">🧭</span> Тропа</span><span class="leg"><span class="ii">🍽️</span> Попробуй</span><span class="leg"><span class="ii">📸</span> Фото-задание</span><span class="leg"><span class="ii">🧱</span> Построй</span><span class="leg"><span class="ii">🎒</span> Собери</span><span class="leg"><span class="ii">🚋</span> Поездка</span><span class="leg"><span class="ii">🗣️</span> Скажи по-местному</span><span class="leg"><span class="ii">🏃</span> Движение</span><span class="leg"><span class="ii">⚔️</span> Дуэль</span><span class="leg"><span class="ii">❓</span> Угадай</span><span class="leg"><span class="ii">📏</span> Измерь и посчитай</span></div></div></section></dialog><script>
 (function () {
   try { localStorage.setItem('cq-lang', document.documentElement.lang); } catch (e) {}
   var d = document.getElementById('rules');

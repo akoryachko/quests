@@ -57,6 +57,13 @@ li { margin: .15em 0; }
 /* rules */
 .legend { display: flex; flex-wrap: wrap; gap: 1mm 3mm; font-size: .85em; margin: 2mm 0; padding: 2mm; border: .3mm solid #bbb; border-radius: 3mm; }
 .leg { white-space: nowrap; }
+/* inventory */
+.inventory h3 { margin: 3mm 0 1mm; }
+.kit { list-style: none; padding: 0; margin: 0; }
+.kit li { display: flex; gap: 2.5mm; align-items: baseline; margin: 1.4mm 0; }
+.ii { display: inline-block; width: 7mm; text-align: center; font-size: 1.35em; flex: none; }
+.legend.types { font-size: 1em; gap: 2mm 5mm; }
+.legend.types .ii { width: auto; font-size: 1.2em; }
 /* map */
 .map { position: relative; overflow: hidden; border: .3mm solid #999; border-radius: 3mm; margin: 0 auto; background: #f4f4f4; flex: none; }
 .map img { position: absolute; }
@@ -105,6 +112,9 @@ ul.hunt li { display: flex; justify-content: space-between; align-items: center;
 .zh { flex: 1; } .zh h2 { margin: 0; }
 .kicker { font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: #555; }
 .stamp { font-size: .55em; font-weight: bold; text-align: center; }
+/* a bigger circle reaches into the card's top padding, so the header keeps the height of the 18 mm one with its caption */
+.sticker.inside { flex-direction: column; gap: .6mm; margin: -3.6mm auto -1mm; }
+.sticker.inside b { color: #333; }
 .sticker { width: 18mm; height: 18mm; border: .5mm dashed #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #aaa; font-weight: normal; margin: 0 auto 1mm; }
 .story { font-style: italic; margin: 0 0 2mm; }
 .challenges { list-style: none; padding: 0; margin: 0; }
@@ -219,7 +229,7 @@ dialog .card { margin: 0 8px 8px; }
         <header class="zone-head">
           <span class="zemoji-big">🌬️</span>
           <div class="zh"><div class="kicker">Zone 11</div><h2>Westelijke molens</h2></div>
-          <div class="stamp"><div class="sticker">sticker</div>VEROVERD</div>
+          <div class="stamp"><div class="sticker inside" style="width:25mm;height:25mm"><span>sticker</span><b>VEROVERD</b></div></div>
         </header>
         <p class="story">Molen “De 1200 Roe” is vernoemd naar een afstand: 1200 oude roeden vanaf de Haarlemmerpoort, waar de stad vroeger ophield.</p>
         <ul class="challenges"><li class="ch">
@@ -245,12 +255,14 @@ dialog .card { margin: 0 8px 8px; }
         </div></section><section class="card mapcard" style="--c:#333;--t:#e7e7e7"><div class="fit"><h2>🗺️ Kaart van Amsterdam</h2><p class="getthere">🚶 Begin bij de Haarlemmerpoort, loop door het Westerpark naar de molens De Bloem en De Otter en neem dan de bus.</p><div class="mapwrap"><img class="map-img" src="../../../maps/amsterdam/quest-map-11.png" alt="Westelijke molens" loading="lazy"><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.38497,4.88308" title="11.1" aria-label="11.1" style="left:79.87%;top:23.08%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.37609,4.87119" title="11.2" aria-label="11.2" style="left:72.04%;top:34.10%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.38424,4.81512" title="11.3" aria-label="11.3" style="left:35.18%;top:23.97%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.3418,4.7925" title="11.4" aria-label="11.4" style="left:21.84%;top:74.18%"></a><a class="pin" href="https://www.google.com/maps/search/?api=1&query=52.3416,4.79227" title="👑" aria-label="👑" style="left:18.64%;top:79.44%"></a></div><ul class="legend-stops"><li><b>11.1</b> <a href="https://www.google.com/maps/search/?api=1&query=52.38497,4.88308">Haarlemmerpoort</a></li><li><b>11.2</b> <a href="https://www.google.com/maps/search/?api=1&query=52.37609,4.87119">De Otter</a></li><li><b>11.3</b> <a href="https://www.google.com/maps/search/?api=1&query=52.38424,4.81512">De 1200 Roe</a></li><li><b>11.4</b> <a href="https://www.google.com/maps/search/?api=1&query=52.3418,4.7925">Grasveld bij de Molen van Sloten</a></li><li><b>👑</b> <a href="https://www.google.com/maps/search/?api=1&query=52.3416,4.79227">Molen van Sloten</a></li></ul></div></section><nav class="pager"><a href="../../../nl/amsterdam/zone-10/">← 10. Rijksmuseum en De Pijp</a><a class="next" href="../../../nl/amsterdam/zone-12/">12. Amsterdamse Bos →</a></nav></main><dialog id="rules"><div class="dhead"><button aria-label="close">✕</button></div><section class="card rules" style="--c:#333;--t:#e7e7e7"><div class="fit">
         <h2>📜 Zo speel je</h2>
         <ol class="steps"><li>We zijn één team tegen Amsterdam. 12 zones in elke volgorde, 1–2 per uitje.</li><li>Opdracht gedaan? Plak een sterretje ⭐ ernaast en kleur de munten 🪙 in. Breng je iedereen met de kaart naar alle plekken, zonder hints? Nog eens 🧭 +2.</li><li>Bij 🏁? De zone is VEROVERD! Een sticker op de kaart van de zone en op het nummer op de grote kaart.</li><li>👑 Eindbaas: een grote opdracht. Lukt het niet meteen? Probeer het nog een keer! ⚔️ Duel: ik tegen de ouders. Voor meedoen krijg ik altijd munten; de laatste (+1) alleen als ik win. ⏱ Tegen de klok. 📏 Mijn maten staan op de kaart van de speurtocht.</li><li>Munten tellen op over alle uitjes. Geef ze uit wanneer je wilt: je rang telt alles wat je hebt verdiend!</li></ol>
-        <div class="legend"><span class="leg">🔍 Zoek en tel</span><span class="leg">🧭 Speurtocht</span><span class="leg">🍽️ Proeven</span><span class="leg">📸 Foto-opdracht</span><span class="leg">🧱 Bouwen</span><span class="leg">🎒 Verzamelen</span><span class="leg">🚋 Ritje</span><span class="leg">🗣️ Praat met iemand</span><span class="leg">🏃 Bewegen</span><span class="leg">⚔️ Duel</span><span class="leg">❓ Raden</span><span class="leg">📏 Meten en rekenen</span></div>
         <h3>🛒 Wat koop je met munten</h3><ul class="perks"><li><span class="coins">🪙×5</span> Een hint bij een raadsel</li><li><span class="coins">🪙×12</span> Ik kies het tussendoortje</li><li><span class="coins">🪙×20</span> Een ouder doet een vervloeking die ik kies</li><li><span class="coins">🪙×35</span> Een ijsje of iets lekkers</li><li><span class="coins">🪙×60</span> Een klein souvenir</li><li><span class="coins">🪙×120</span> Een grote verrassing van de ouders</li></ul>
         <h3>🎖️ Rang</h3><p class="small">Je rang telt ALLE munten die je hebt verdiend. Munten uitgeven kost je geen rang:</p><ul class="ranks"><li><b>Scheepsjongen</b> — minder dan 30 munten</li><li><b>Matroos</b> — 🪙 30+</li><li><b>Bootsman</b> — 🪙 65+</li><li><b>Stuurman</b> — 🪙 105+</li><li><b>Kapitein</b> — 🪙 150+</li><li><b>Admiraal</b> — 🪙 195+ en alle 12 zones veroverd</li></ul>
         <h3>🌀 Vervloekingen van de stad</h3><p class="small">Een vervloeking komt als we een nieuwe zone in gaan en de dobbelsteen 1 gooit, of als we een opdracht overslaan. Gooi dan nog een keer: het getal is de vervloeking. Die geldt voor het hele team, tot we de volgende opdracht af hebben.</p>
         <ol class="curses"><li>We praten als piraten: &#x27;Arrr!&#x27; aan het eind van elke zin</li><li>We lopen als meeuwen, armen als vleugels, tot de volgende brug</li><li>Zie je een boot? Roep &#x27;Volle kracht vooruit!&#x27;</li><li>Eén hand op je rug</li><li>De volgende opdracht op één been (waar het kan)</li><li>We bellen als een tram: &#x27;Tingeling!&#x27; op elke hoek</li></ol>
-        </div></section></dialog><script>
+        </div></section><section class="card inventory" style="--c:#333;--t:#e7e7e7"><div class="fit"><h2>🧰 Je uitrusting</h2>
+        <h3>In de set</h3><ul class="kit"><li><span class="ii">🖊️</span><span><b>Gouden pen</b> — kleur de munten in die je verdient</span></li><li><span class="ii">✏️</span><span><b>Potlood</b> — schrijf uitslagen en gokjes bij duels op</span></li><li><span class="ii">⭐</span><span><b>Sterstickers</b> — markeer elke opdracht die je hebt gedaan</span></li><li><span class="ii">🏅</span><span><b>Zonestickers</b> — markeer de veroverde zones en de hele stad</span></li><li><span class="ii">📎</span><span><b>Dubbelzijdig plakpapier</b> — plak kaartjes, pasjes, foto&#x27;s en andere schatten op de pagina Mijn verzameling</span></li><li><span class="ii">🎲</span><span><b>Dobbelsteen</b> — bepaalt welke vervloeking er valt</span></li></ul>
+        <h3>Neem zelf mee</h3><ul class="kit"><li><span class="ii">📷</span><span><b>Camera</b> — elk kindercameraatje of de telefoon van een ouder</span></li><li><span class="ii">🧣</span><span><b>Blinddoek</b> — elke sjaal is goed</span></li></ul>
+        <h3>Soorten opdrachten</h3><div class="legend types"><span class="leg"><span class="ii">🔍</span> Zoek en tel</span><span class="leg"><span class="ii">🧭</span> Speurtocht</span><span class="leg"><span class="ii">🍽️</span> Proeven</span><span class="leg"><span class="ii">📸</span> Foto-opdracht</span><span class="leg"><span class="ii">🧱</span> Bouwen</span><span class="leg"><span class="ii">🎒</span> Verzamelen</span><span class="leg"><span class="ii">🚋</span> Ritje</span><span class="leg"><span class="ii">🗣️</span> Praat met iemand</span><span class="leg"><span class="ii">🏃</span> Bewegen</span><span class="leg"><span class="ii">⚔️</span> Duel</span><span class="leg"><span class="ii">❓</span> Raden</span><span class="leg"><span class="ii">📏</span> Meten en rekenen</span></div></div></section></dialog><script>
 (function () {
   try { localStorage.setItem('cq-lang', document.documentElement.lang); } catch (e) {}
   var d = document.getElementById('rules');

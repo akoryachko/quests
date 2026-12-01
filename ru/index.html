@@ -57,6 +57,13 @@ li { margin: .15em 0; }
 /* rules */
 .legend { display: flex; flex-wrap: wrap; gap: 1mm 3mm; font-size: .85em; margin: 2mm 0; padding: 2mm; border: .3mm solid #bbb; border-radius: 3mm; }
 .leg { white-space: nowrap; }
+/* inventory */
+.inventory h3 { margin: 3mm 0 1mm; }
+.kit { list-style: none; padding: 0; margin: 0; }
+.kit li { display: flex; gap: 2.5mm; align-items: baseline; margin: 1.4mm 0; }
+.ii { display: inline-block; width: 7mm; text-align: center; font-size: 1.35em; flex: none; }
+.legend.types { font-size: 1em; gap: 2mm 5mm; }
+.legend.types .ii { width: auto; font-size: 1.2em; }
 /* map */
 .map { position: relative; overflow: hidden; border: .3mm solid #999; border-radius: 3mm; margin: 0 auto; background: #f4f4f4; flex: none; }
 .map img { position: absolute; }
@@ -105,6 +112,9 @@ ul.hunt li { display: flex; justify-content: space-between; align-items: center;
 .zh { flex: 1; } .zh h2 { margin: 0; }
 .kicker { font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: #555; }
 .stamp { font-size: .55em; font-weight: bold; text-align: center; }
+/* a bigger circle reaches into the card's top padding, so the header keeps the height of the 18 mm one with its caption */
+.sticker.inside { flex-direction: column; gap: .6mm; margin: -3.6mm auto -1mm; }
+.sticker.inside b { color: #333; }
 .sticker { width: 18mm; height: 18mm; border: .5mm dashed #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #aaa; font-weight: normal; margin: 0 auto 1mm; }
 .story { font-style: italic; margin: 0 0 2mm; }
 .challenges { list-style: none; padding: 0; margin: 0; }
